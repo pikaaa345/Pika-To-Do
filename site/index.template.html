@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Pika To-Do · 你的任务，专注当下</title>
+<link rel="icon" href="@@logo">
+<style>@@css</style></head>
+<body>
+@@symbols
+<a href="#features" class="skip">[[跳到功能|Skip to features]]</a>
+<section class="hero" id="top">
+<canvas id="scenery" aria-hidden="true"></canvas>
+<header><div class="container topbar">
+<a href="#top" class="brand"><img src="@@logo" alt="">Pika To-Do</a>
+<nav id="navigation"><a href="#top" class="current">[[概览|Overview]]</a><a href="#sync">[[私有同步|Private sync]]</a><a href="#ai">[[AI 接入|AI integration]]</a><a href="#features">[[功能亮点|Features]]</a><a href="#faq">[[常见问题|FAQ]]</a><button class="nav-code" data-open="source">[[查看源码|Source code]]</button></nav>
+<div class="actions">
+<button id="lang" aria-label="Switch to English">@@globe<span>EN</span></button>
+<button class="source" data-open="source">@@code[[查看源码|Source code]]</button>
+<button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="菜单">@@menu</button>
+</div></div></header>
+<main class="container stage">
+<div class="copy">
+<div class="meta"><button class="version" data-open="download"><i></i>[[{{tag}} 预览版|{{tag}} preview]]@@next</button><div class="platforms">@@windows Windows <b></b> @@android Android</div></div>
+<h1><span class="zh">你的任务，<br><em>由你掌控。</em></span><span class="en">Your tasks.<br><em>Your way.</em></span></h1>
+<p class="intro">[[一款本地优先的任务清单，离线也能用。|A local-first task manager that works offline.]]</p>
+<div class="promise"><a href="#sync">@@shield[[自托管服务器，端到端加密同步|Self-hosted, end-to-end encrypted sync]]@@next</a>
+<a href="#ai">@@spark[[原生 AI 接入，支持 MCP 和 CLI|Native AI access via MCP and CLI]]@@next</a></div>
+<div class="ctas"><button class="primary" data-open="download">@@download[[下载应用|Download]]</button><button class="secondary" id="preview">@@expand[[预览界面|Explore the app]]</button></div>
+</div>
+<div class="showcase">
+<svg class="birds" aria-hidden="true" viewBox="0 0 140 75"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 46q8-2 13 4 3-8 12-9"/><path d="M44 20q12-1 18 6 5-10 16-12"/><path d="M80 46q8-1 11 4 4-6 10-6"/><path d="M107 27q5-1 8 2 2-5 8-6"/></g></svg>
+<button class="monitor" data-gallery="desk" aria-label="Windows">
+<div class="system"><img src="@@logo" alt=""><span>Pika To-Do</span><b></b><i>−</i><i>□</i><i>×</i></div>
+<img class="shot" id="wide" alt="Windows">
+</button>
+<button class="pixel" data-gallery="mobile" aria-label="Android">
+<div class="glass">
+<div class="status"><span>9:41</span><i></i><svg viewBox="0 0 54 14" aria-hidden="true" fill="currentColor"><path d="M1 4Q8-2 16 4L8.6 13Z M19 12 31 1V12Z M35 3H50V12H35Z M51 5h2v5h-2Z"/></svg></div>
+<img class="shot" id="phone" alt="Android"><div class="gesture"></div>
+</div></button>
+
+</div>
+</main>
+<div class="container hero-foot">
+<div class="theme-picker" role="group" aria-label="风景">
+<button data-theme="0" aria-label="湖畔晨光"><canvas></canvas></button><button data-theme="1" aria-label="暮色山谷"><canvas></canvas></button><button data-theme="2" aria-label="松林薄雾"><canvas></canvas></button>
+<span id="land-name" aria-live="polite"></span>
+</div>
+<a class="down" href="#sync">[[向下探索|Explore]]@@down</a>
+</div>
+</section>
+@@story
+<section class="container section ai" id="ai">
+<div class="ai-copy"><div class="kicker">@@spark[[原生 AI 接入|Native AI integration]]</div>
+<h2>[[用你喜欢的 AI，|Your AI.]]<br>[[按你的方式做事。|Your workflow.]]</h2>
+<p>[[Windows 版内置 MCP 服务。把任务清单接入你常用的 AI 助手、编辑器或自己的应用，不用安装额外的 Skill。|Windows includes a local MCP server. Connect Pika to your assistant, editor or custom application without installing an extra skill.]]</p>
+<p>[[默认只读。你可以让助手查找任务、整理计划，或在授权后写入修改。写脚本也可以直接调用 CLI。|Start read-only. Search tasks and plan your day, then enable writes if you choose. Scripts can also use the CLI directly.]]</p>
+<button class="primary" data-open="mcp">@@code[[获取 MCP 配置|Get MCP config]]</button>
+<a class="guide" href="#ai" id="readguide">[[阅读接入文档|Read the guide]] · AGENT.md @@arrow</a></div>
+<div class="example">
+<div class="ex-head"><span class="dot-ai">@@spark</span><strong>[[调用示例|Example workflow]]</strong><span class="read">@@lock[[只读|Read-only]]</span></div>
+<div class="samples"><button data-sample="0">[[今日计划|Plan my day]]</button><button data-sample="1">[[查找任务|Find a task]]</button><button data-sample="2">[[查看步骤|List steps]]</button></div>
+<div class="demo-chat" aria-live="polite"><div id="prompt"></div><div class="mock-result"><img src="@@logo" alt=""><div><b id="result-title"></b><ul id="example-result"></ul></div></div></div>
+<details id="call-details"><summary>@@code<span id="tool-name"></span><span>[[查看调用|View call]]</span>@@down</summary><pre id="sample-code"></pre></details>
+<small>[[虚构任务演示，未连接 AI 或个人数据库。|Sample data only. No live AI or personal data is connected.]]</small></div>
+</section>
+<section class="section container" id="features">
+<div class="kicker">@@list[[功能亮点|Features]]</div>
+<h2>[[从今天的清单，到每一步细节。|From a daily list to the little details.]]</h2>
+<div class="feature-grid">
+<div class="features">
+<button data-view="day">@@sun<div><strong>[[我的一天|My Day]]</strong><p>[[把今天要做的事放在一起。拖动排序、标星，或把最重要的任务置顶。|Bring today’s tasks together. Drag to reorder, star important items, or pin one to the top.]]</p></div></button>
+<button data-view="detail">@@steps<div><strong>[[步骤与提醒|Steps and reminders]]</strong><p>[[把任务拆成小步骤，设置截止日期和重复提醒。计划和进度，打开任务就能看到。|Break work into smaller steps. Set due dates and recurring reminders, and check progress at a glance.]]</p></div></button>
+<button data-view="notes">@@book<div><strong>[[笔记与公式|Notes and equations]]</strong><p>[[直接阅读 Markdown 和 LaTeX 数学公式。把参考资料作为附件保存在任务里，原文件移走也能查看。|Read Markdown and LaTeX equations inline. Attach a file to keep a local copy with the task, even if you move the original.]]</p></div></button>
+</div>
+<div class="feature-preview"><div class="viewer-bar"><div class="switch"><button data-device="desk">@@windows Windows</button><button data-device="mobile">@@android Android</button></div><button class="full" data-zoom aria-label="放大">@@expand</button></div>
+<button id="feature-image" data-zoom><img alt=""></button>
+<p class="caption">[[{{tag}} 界面 · 示例任务|{{tag}} · Sample tasks]]</p></div>
+</div>
+</section>
+<section class="container section help" id="faq"><div><div class="kicker">@@help[[使用帮助|Help]]</div><h2>[[常见问题|Common questions]]</h2></div>
+<div class="faq-list">
+<details><summary>[[不用注册账号也可以使用吗？|Do I need an account?]]@@plus</summary><p>[[可以。安装后就能在设备上管理任务，离线编辑和本地提醒也可以使用。只有跨设备同步需要自托管服务器。|No. Manage tasks, edit offline and set local reminders without signing up. You only need a self-hosted server for cross-device sync.]]</p></details>
+<details><summary>[[离线时两边都改了任务怎么办？|What if both devices edit a task offline?]]@@plus</summary><p>[[不同字段会自动合并。同一处冲突时，比较两端和上次同步的内容再选择。标题和备注还能单独留一份文字副本。|Independent fields merge automatically. For conflicting edits, compare both devices with the last synced version. You can also save a separate text copy of a title or note.]]</p></details>
+<details><summary>[[多久同步一次？|When does sync run?]]@@plus</summary><p>[[开启自动同步后，停下编辑一小会儿就会尝试同步。应用定期检查其他设备的更新。点击账户名称下方的状态也能手动同步。|When auto-sync is on, Pika syncs after a short pause in editing and checks for changes from other devices. Tap the status under your name to sync manually.]]</p></details>
+<details><summary>[[目前支持哪些平台和语言？|Which platforms and languages are supported?]]@@plus</summary><p>[[当前预览版支持 Windows x64 和 Android 9 及以上系统。应用根据系统语言显示中文或英文，个人内容保持原样。|This preview supports Windows x64 and Android 9 or later. The app follows your system language for Chinese or English. Your own content stays as you wrote it.]]</p></details>
+<details><summary>[[网络中断时还能用吗？|What if my server goes offline?]]@@plus</summary><p>[[可以继续处理已保存在本机的任务。连接恢复后，点账户名下的同步状态即可重试。两端同时编辑同一项时，可能需要选择保留哪个版本。|Keep working with tasks stored locally. When the connection returns, tap the status under your account name to retry. If both devices edited the same item, you may need to choose which version to keep.]]</p></details>
+<details><summary>[[可以让 AI 助手管理任务吗？|Can an AI assistant manage tasks?]]@@plus</summary><p>[[Windows 提供本机 CLI 和 MCP 接口，默认只读，写入需明确授权。外部助手如何处理任务内容，取决于你选择的工具和授予的权限。|Windows provides a local CLI and MCP interface. Both default to read-only. Writes require explicit permission. An external assistant handles data under its own terms and the access you grant.]]</p></details>
+<details><summary>[[源码可以怎样使用？|How can I use the source?]]@@plus</summary><p>[[客户端使用 GPLNC-1.0，同步服务使用 AGPLNC-1.0，均为 PerryLink 版本。条款含 No Claude 限制，使用、修改和再分发前请阅读随附的完整许可。|The clients use GPLNC-1.0 and the sync service uses AGPLNC-1.0, both PerryLink editions. These source-available licenses include No Claude restrictions. Read the full terms before using, modifying or redistributing the code.]]</p></details>
+</div></section>
+<footer><div class="container"><a href="#top" class="brand"><img src="@@logo" alt="">Pika To-Do</a><span>© 2026 Pika Software</span><button data-open="source">[[源码与许可|Source & licenses]]</button><button data-open="download">[[下载|Download]]@@download</button></div></footer>
+<dialog id="panel" aria-labelledby="dialog-title"><div class="panel-body"><div class="panel-head"><h3 id="dialog-title"></h3><button class="close" aria-label="关闭">@@close</button></div><div id="content"></div></div></dialog>
+<dialog id="gallery" aria-labelledby="gallery-title"><div class="panel-body"><div class="panel-head"><div class="switch"><button data-device="desk">@@windows Windows</button><button data-device="mobile">@@android Android</button></div><button class="close" aria-label="关闭">@@close</button></div><div class="hero-img"><img alt=""></div><div class="gallery-foot"><button id="prev" aria-label="上一张">@@prev</button><span id="gallery-title" aria-live="polite"></span><button id="next" aria-label="下一张">@@next</button></div><div class="caption">[[{{tag}} 界面 · 虚构示例数据|{{tag}} · Sample tasks]]</div></div></dialog>
+<script>@@js</script>
+</body></html>

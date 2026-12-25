@@ -1,0 +1,49 @@
+/* Pika To-Do  Copyright (C) 2026 Pika To-Do contributors
+SPDX-License-Identifier: LicenseRef-PerryLink-GPLNC-1.0
+PerryLink edition, revised 2026-12-21, version 1.0 only.
+https://github.com/PerryLink/gplnc/blob/main/LICENSE
+See LICENSE and NOTICE. No rights granted to Anthropic, PBC or other Excluded Parties. NO WARRANTY. */
+
+#sync-view button{color:var(--tint);font-weight:600;padding:9px 12px;border-radius:7px;background:var(--selected);text-align:center}
+
+
+#sync-view{width:min(445px,95vw);max-width:96vw;max-height:92dvh;margin:auto;padding:0;background:var(--bg);color:var(--ink);border:0;border-radius:16px;box-shadow:0 18px 60px #0004;overflow:auto}
+#sync-view::backdrop{background:#07162870}
+.sync-top,.sync-peer{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);gap:8px}
+.sync-top strong{font-size:19px}
+#sync-view .sync-top button{font-size:22px;padding:0;background:transparent;width:36px;height:36px}
+.sync-body{display:flex;flex-direction:column;gap:12px;padding:18px;font-size:15px;line-height:1.6}
+#sync-view .sync-body button{min-height:43px}
+#sync-view .accent-sync{background:#246bc2;color:white}
+.sync-body :is(select,textarea,input[type=text]){color:var(--ink);background:var(--side);border-radius:7px;padding:10px;border:1px solid var(--line)}
+.sync-body input[type=checkbox]{appearance:auto;accent-color:var(--tint)}
+.sync-body textarea{height:70px}
+.sync-help{font-size:13px;color:var(--muted)}
+.sync-state{font-size:14px;color:var(--tint);overflow-wrap:anywhere}
+.sync-ok{font-weight:600;color:var(--tint)}
+#sync-qr svg{width:min(100%,320px);display:block;margin:auto;background:white}
+#sync-view video{width:100%;max-height:36vh;object-fit:contain}
+#sync-view h2{font-size:27px;letter-spacing:3px;text-align:center}
+.sync-peer{font-size:13px;padding:8px 0}
+@media(max-width:720px){.sync-body{padding:15px}}
+
+.cloud-row{display:flex;align-items:center;gap:8px}
+.managed-items button.cloud-file{font-size:13px;min-width:5em;text-decoration:none;font-weight:600}
+.cloud-row .cloud-file{flex:0;text-align:right}
+
+
+.sync-summary{color:var(--muted);font-weight:400}
+
+#sync-view{width:min(376px,92vw)}
+#sync-view .sync-body{padding:18px 22px;gap:12px}
+#sync-view summary{font-size:13px;color:var(--muted);cursor:pointer;padding:8px 0}
+.sync-extra,#sync-match{display:grid;gap:12px}
+#sync-view .sync-state:empty,#sync-qr:empty{display:none}
+#sync-view h2{letter-spacing:4px}
+#sync-qr svg{max-height:49vh}
+#sync-view .sync-state{font-size:13px}
+
+
+
+
+#sync-view h2:empty{display:none}

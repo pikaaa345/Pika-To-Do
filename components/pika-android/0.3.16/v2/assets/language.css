@@ -1,0 +1,33 @@
+html[lang="en"] .sub{font-variant-numeric:tabular-nums}
+html[lang="en"] .cm-text,html[lang="en"] .ds-label{overflow-wrap:anywhere}
+html[lang="en"] .account .sub{font-size:12px;line-height:1.38}
+html[lang="en"] .sync-body,html[lang="en"] .ds-row{overflow-wrap:anywhere}
+html[lang="en"] .ds-row{height:auto;min-height:44px}
+html[lang="en"] .sync-help,html[lang="en"] .ds-desc{line-height:1.45}
+html[lang="en"] #composer input{min-width:0}
+html[lang="en"] .empty strong{line-height:1.25}
+@media(max-width:580px){html[lang="en"] .cm-text{font-size:14px} html[lang="en"] .empty{padding-inline:18px} html[lang="en"] #header h1{font-size:24px}}
+
+
+#merge-review{background:var(--detail);color:var(--ink);width:min(580px,94vw);max-height:91dvh;padding:20px 22px 0;border:1px solid var(--line);border-radius:20px;box-shadow:0 25px 72px #10244136;overflow:auto}
+#merge-review::backdrop{background:#081a345c}
+.merge-head,.merge-actions{display:flex;align-items:center;gap:10px}
+.merge-head h2{margin:0;font-size:20px;flex:1}.merge-index,.merge-footnote,.merge-hint,.merge-original{color:var(--muted)}
+.merge-name{font-size:16px;overflow-wrap:anywhere;margin:18px 0 7px}
+.merge-close{font-size:23px;width:36px;height:36px;color:var(--tint)}
+.merge-hint,.merge-notice,.merge-footnote{font-size:13px;line-height:1.55;margin:7px 0 12px}
+.merge-notice{color:var(--tint);font-weight:600}
+.merge-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#merge-review .merge-choice,#merge-review .merge-copy{display:block;min-width:0;max-width:100%;width:100%;text-align:start;white-space:normal;background:var(--row);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;align-self:stretch}
+.merge-choice strong{display:block;font-size:13px;color:var(--tint);margin-bottom:7px}
+#merge-review .merge-copy{margin-top:10px;text-align:center}
+#merge-review button[aria-pressed=true]{border-color:var(--tint);background:var(--selected);box-shadow:inset 0 0 0 1px var(--tint)}
+#merge-review button[aria-pressed=true]::after{content:"✓";color:var(--tint);margin-inline-start:6px}
+.merge-text{display:block;overflow:auto;max-height:22vh;overflow-wrap:anywhere;white-space:pre-wrap;font-size:15px;line-height:1.5}
+.merge-original{padding:7px 0;font-size:13px}.merge-original summary{cursor:pointer}
+.merge-actions{padding:14px 0 17px;position:sticky;bottom:0;background:var(--detail);gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.merge-actions button{font-size:14px;font-weight:550;min-height:40px;border-radius:9px;padding:8px 12px;color:var(--tint)}
+.merge-actions .merge-next{background:#236cc3;color:white}.merge-next:disabled{opacity:.5;cursor:default}
+#merge-review button:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+@media(max-width:560px){#merge-review{padding:16px 14px 0}.merge-options{grid-template-columns:minmax(0,1fr)}.merge-text{max-height:17vh}.merge-actions button{padding:8px 9px}.merge-actions{gap:3px}.merge-head h2{font-size:18px}}
+

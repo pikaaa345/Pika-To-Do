@@ -1,0 +1,28 @@
+/* Pika To-Do  Copyright (C) 2026 Pika To-Do contributors
+SPDX-License-Identifier: LicenseRef-PerryLink-GPLNC-1.0
+PerryLink edition, revised 2026-12-21, version 1.0 only.
+https://github.com/PerryLink/gplnc/blob/main/LICENSE
+See LICENSE and NOTICE. No rights granted to Anthropic, PBC or other Excluded Parties. NO WARRANTY. */
+/* The whole name and subtitle form one target. Avatar and settings stay independent. */
+#side .account{padding:17px 12px 15px 18px;gap:8px;align-items:center}
+#side .account .avatar{flex:0 0 42px}
+#side .account #sync-entry{
+ display:flex;flex-direction:column;justify-content:center;align-items:stretch;
+ flex:1 1 auto;min-width:0;min-height:48px;padding:3px 4px;text-align:left;
+ color:var(--ink);border-radius:7px;opacity:1;line-height:1.35;
+ -webkit-tap-highlight-color:transparent
+}
+#sync-entry .name{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#side .account #sync-entry .sub{display:block;margin-top:3px;color:var(--muted);font-size:12.5px;font-weight:500;letter-spacing:0;line-height:1.35;overflow-wrap:anywhere}
+#side #sync-entry:disabled{cursor:default}
+#side #sync-entry:enabled:active{background:var(--selected)}
+#side .account #sync-entry[data-phase=ok] .sub{color:#087747}
+#side .account #sync-entry[data-phase=pending] .sub{color:#906000}
+:root[data-mode=dark] #side .account #sync-entry[data-phase=ok] .sub{color:#5fda9b}
+:root[data-mode=dark] #side .account #sync-entry[data-phase=pending] .sub{color:#ffcf56}
+#side .account [data-act=settings]{flex:0 0 38px;height:42px}
+@media(hover:hover){#side #sync-entry:enabled:hover{background:var(--hover)}}
+@media(max-width:1240px){#side .account{padding-inline:12px 8px;gap:5px}#side .account #sync-entry .sub{font-size:12px}}
+@media(max-width:720px){#side .account{padding:14px 12px 12px 17px;gap:7px}#side .account [data-act=settings]{flex-basis:44px;height:48px}#side .account #sync-entry .sub{font-size:13px}}
+@media(max-height:510px){#side .account{padding-block:5px}}
+

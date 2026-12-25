@@ -1,0 +1,24 @@
+/* Pika To-Do  Copyright (C) 2026 Pika To-Do contributors
+SPDX-License-Identifier: LicenseRef-PerryLink-GPLNC-1.0
+PerryLink edition, revised 2026-12-21, version 1.0 only.
+https://github.com/PerryLink/gplnc/blob/main/LICENSE
+See LICENSE and NOTICE. No rights granted to Anthropic, PBC or other Excluded Parties. NO WARRANTY. */
+#managed-files{padding:10px 14px;margin-bottom:10px}
+#managed-files .label{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
+#managed-files .label button{margin-left:auto;padding:6px;color:var(--tint);font-weight:600}
+#managed-files.file-drop{outline:2px dashed var(--tint);background:var(--selected)}
+.managed-items button{display:block;width:100%;color:var(--tint);padding:8px 0;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
+#file-reader{padding:0;width:min(1024px,96vw);height:92vh;max-width:100vw;max-height:100dvh;background:var(--bg);color:var(--ink);border:0;border-radius:12px}
+#file-reader[open]{display:flex;flex-direction:column}
+#file-reader header,#file-reader nav{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);justify-content:center;flex-wrap:wrap}
+#file-reader header strong{flex:1;min-width:0;overflow-wrap:anywhere;max-height:64px;overflow:auto}
+#file-reader button{color:var(--tint);padding:8px;min-height:38px;text-align:center}
+#file-reader article{flex:1;min-height:0;overflow:auto;overflow-wrap:anywhere;padding:20px max(18px,5%);line-height:1.8;user-select:text}
+#file-reader article>*{margin:0 auto 1em;max-width:48em}
+#file-reader article pre{white-space:pre-wrap;tab-size:4;font-size:.9em;background:var(--side);padding:14px}
+#file-reader article blockquote{padding-left:14px;border-left:3px solid var(--tint)}
+#file-reader article table{border-collapse:collapse;display:block;overflow:auto}
+#file-reader td,#file-reader th{border:1px solid var(--line);padding:5px 10px}
+#file-reader article canvas{display:block;max-width:none}
+#file-reader .katex-display{overflow:auto}
+@media(max-width:720px){#file-reader{width:100vw;height:100dvh;border-radius:0}#file-reader header strong{flex-basis:100%}#file-reader header{gap:2px;padding:6px 12px}.managed-items button{min-height:44px}}

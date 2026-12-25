@@ -1,0 +1,47 @@
+/* Pika To-Do  Copyright (C) 2026 Pika To-Do contributors
+SPDX-License-Identifier: LicenseRef-PerryLink-GPLNC-1.0
+PerryLink edition, revised 2026-12-21, version 1.0 only.
+https://github.com/PerryLink/gplnc/blob/main/LICENSE
+See LICENSE and NOTICE. No rights granted to Anthropic, PBC or other Excluded Parties. NO WARRANTY. */
+#expand-note,#note-reader button{color:var(--tint);font-weight:600;border-radius:7px;padding:6px 11px;font-size:14px;white-space:nowrap}
+#expand-note{margin-left:auto;font-size:13px;padding:3px 8px}
+#expand-note:hover,#note-reader button:hover{background:var(--hover)}
+#note-reader{width:min(1120px,95vw);height:92vh;max-width:96vw;max-height:96vh;margin:auto;padding:0;overflow:hidden;border-radius:16px}
+#note-reader[open]{display:flex;flex-direction:column}
+#note-reader::backdrop{background:#101d32a6}
+#note-reader [hidden]{display:none}
+.note-bar,.note-controls{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.note-bar{padding:14px 20px;border-bottom:1px solid var(--line);gap:15px}
+#note-heading{font-size:16px;flex:1;min-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.note-controls{background:var(--detail);padding:3px;border-radius:10px}
+#note-reader button[aria-pressed=true]{background:var(--bg);box-shadow:var(--shadow)}
+#note-reader button[aria-pressed=false],#note-size{color:var(--muted)}
+#note-reader button:disabled{opacity:.4}
+#note-reader #note-done{background:var(--tint);color:var(--bg);padding-inline:18px}
+#note-reader :focus-visible{outline:2px solid var(--tint);outline-offset:-2px}
+#note-editor,#note-preview{width:100%;margin:auto;flex:1;min-height:0;max-height:none;overflow:auto;padding:30px max(24px,calc((100% - 80ch)/2)) 60px;font-family:inherit;font-size:var(--reading);line-height:1.85;color:var(--ink);background:var(--bg);resize:none;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;border:0}
+#note-preview{white-space:normal}
+:is(#note-preview,#compact-preview) :is(h1,h2,h3,h4){font-weight:650;line-height:1.4;margin:1em 0 .45em}
+:is(#note-preview,#compact-preview) h1{font-size:1.75em}
+:is(#note-preview,#compact-preview) h2{font-size:1.4em}
+:is(#note-preview,#compact-preview) p{margin:.7em 0;font:inherit;color:inherit}
+:is(#note-preview,#compact-preview)>:first-child{margin-top:0}
+:is(#note-preview,#compact-preview) blockquote{margin:1em 0;border-left:4px solid var(--tint);padding:.3em 1em;color:var(--muted)}
+:is(#note-preview,#compact-preview) :is(code,pre,blockquote){background:var(--detail);border-radius:5px}
+:is(#note-preview,#compact-preview) code{padding:.12em .3em}
+:is(#note-preview,#compact-preview) pre{padding:1em;overflow:auto}
+:is(#note-preview,#compact-preview) table{border-collapse:collapse;display:block;overflow:auto}
+:is(#note-preview,#compact-preview) :is(td,th){padding:.35em .8em;border:1px solid var(--line)}
+:is(#note-preview,#compact-preview) .note-link{color:var(--tint)}
+:is(#note-preview,#compact-preview) .katex-block{overflow-x:auto;padding:.25em 0}
+:is(#note-preview,#compact-preview) .katex-display{margin:.5em 0}
+#notes[hidden],#compact-preview[hidden]{display:none}
+#edit-small{margin-left:auto;color:var(--tint);font-size:13px;padding:3px 8px;border-radius:7px}
+#edit-small:hover{background:var(--hover)}
+#edit-small:not([hidden])+#expand-note{margin-left:0}
+#compact-preview{max-height:280px;overflow:auto;overflow-wrap:anywhere;user-select:text;cursor:text;font-size:14px;line-height:1.7;padding:3px 2px 6px;color:var(--ink)}
+#compact-preview>:last-child{margin-bottom:0}
+#compact-preview :is(ul,ol){padding-inline-start:1.6em;margin:.4em 0}
+#compact-preview:not([hidden])+#notes:not([hidden]){border-top:1px solid var(--line);padding-top:8px;margin-top:6px}
+#note-status{color:var(--ink);text-align:center}
+

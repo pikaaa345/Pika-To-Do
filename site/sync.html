@@ -1,0 +1,128 @@
+<section id="sync">
+ <div class="container sync-wrap">
+  <div class="sync-head">
+   <div class="sync-heading"><div class="kicker">@@shield[[自托管同步 · 端到端加密|Self-hosted sync · End-to-end encryption]]</div>
+    <h2>[[服务器能看到我的任务吗？|Can the server read my tasks?]]</h2>
+    <p>[[看不到。任务在电脑上锁好，到了配对的手机上才解锁。|No. The task is locked on your computer and unlocked on your paired phone.]]</p>
+   </div>
+   <button data-open="setup" class="text-btn">[[查看同步步骤|How to set up sync]]@@arrow</button>
+  </div>
+  <figure id="journey" data-step="0" data-state="idle">
+   <svg class="vault-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <defs>
+     <linearGradient id="vScreen" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#2478cc"/><stop offset=".57" stop-color="#97cdec"/><stop offset=".83" stop-color="#ffe5c0"/><stop offset="1" stop-color="#f9a376"/></linearGradient>
+     <linearGradient id="vHull" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#bacdeb"/></linearGradient>
+     <linearGradient id="vFace" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#405e94"/><stop offset="1" stop-color="#152f5b"/></linearGradient>
+     <linearGradient id="vFold" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fd9692"/><stop offset="1" stop-color="#d52451"/></linearGradient>
+     <linearGradient id="vBadge"><stop stop-color="#597bff"/><stop offset="1" stop-color="#6852ec"/></linearGradient>
+     <symbol id="vView" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice">
+      <path d="M0 0H200V120H0Z" fill="url(#vScreen)"/>
+      <circle cx="129" cy="60" r="16" fill="#fff5d8"/>
+      <path d="m0 66 22-11 12 3 24-22 11 6 17-15 53 50 23-20 10 4 28-31v90H0" fill="#a0b4cf"/>
+      <path d="M45 49 58 36l11 6 17-15 24 23-22-12-5 4-5-2-7 8-11-7z" fill="#eff5fe"/>
+      <path d="M0 39 23 60 40 56 71 82 93 73 112 85 156 63 163 64 200 37V120H0Z" fill="#5481ad"/>
+      <path d="M0 70 56 87 133 97 168 82 200 76V120H0Z" fill="#274f80"/>
+      <path d="M0 96h200v24H0z" fill="#8ab5d5"/><path d="m112 97 11 4-10 1 24 3-13 4 19 3-37 1 10-6-9-2 12-3-13-3z" fill="#ffecd8"/>
+      <path d="M0 70 21 94 86 104 47 107 0 114zM200 67l-17 21-28 14 45 6" fill="#153965"/>
+     </symbol>
+     <symbol id="vBouquet" viewBox="0 0 44 44">
+      <path d="M21 39Q19 26 25 12M21 36Q18 25 7 25Q10 37 21 36M22 33Q34 34 37 21Q24 21 22 33" stroke="#249767" stroke-width="2.2" fill="#45b47d" stroke-linejoin="round"/>
+      <path d="M25 23Q12 19 16 5L22 10 27 3 30 11 37 8Q36 23 25 23" fill="url(#vFold)"/><path d="M16 5Q17 20 25 23Q27 14 37 8Q23 9 22 12Z" fill="#ff735f"/>
+     </symbol>
+     <symbol id="vKey" viewBox="0 0 24 24"><path d="M15.6 14.3A6 6 0 1 0 10 8.5L2.7 16v5.1h5v-3.2h3.1v-3.1l1.5-1.5q1.6 1 3.3 1zM16 7.5h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+     <symbol id="vLock" viewBox="0 0 24 24"><path d="M6.6 10V7a5.4 5.4 0 0 1 10.8 0v3" stroke="currentColor" stroke-width="2.3" fill="none"/><rect x="3.5" y="9" width="17" height="13" rx="3.5" fill="currentColor"/><path d="M12 14v3" stroke="var(--lock-hole,#fff)" stroke-width="2.4" stroke-linecap="round"/></symbol>
+     <symbol id="vBay" viewBox="0 0 120 34">
+       <rect x="1" y="1" width="118" height="32" rx="9" fill="url(#vHull)" stroke="#8faacc"/>
+       <rect x="5" y="5" width="110" height="23" rx="6" fill="url(#vFace)"/>
+       <circle cx="18" cy="16" r="3.5" fill="#5dfac2"/><circle cx="29" cy="16" r="2" fill="#aec6eb"/>
+       <path d="M77 13v7m7-7v7m7-7v7m7-7v7m7-7v7" stroke="#8ba1c3" stroke-width="2.7" stroke-linecap="round"/>
+     </symbol>
+    </defs>
+   </svg>
+   <div class="sync-top">
+    <div class="sync-demo-label"><i></i>[[同步演示|Sync demo]]</div>
+    <button class="peek" id="peek" aria-controls="compare" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>[[看看服务器收到什么|See what the server gets]]</button>
+   </div>
+   <div id="story">
+    <div class="story-stage">
+     <div class="track" aria-hidden="true"><i></i><i></i><span class="packet"><svg viewBox="0 0 24 24"><use href="#vLock"/></svg></span></div>
+     <div class="station laptop">
+      <div class="v-picture">
+       <svg viewBox="0 0 240 155" aria-hidden="true">
+        <rect x="26" y="13" width="188" height="122" rx="10" fill="url(#vHull)" stroke="#92a4cc"/>
+        <rect x="28" y="15" width="184" height="118" rx="9" fill="#183460"/>
+        <svg x="34" y="21" width="172" height="106" viewBox="0 0 200 120" preserveAspectRatio="none"><use href="#vView" width="200" height="120"/></svg>
+        <circle cx="120" cy="18" r="1.3" fill="#7994c3"/>
+        <path d="M10 132h220q0 10-15 10H25q-15 0-15-10" fill="url(#vHull)" stroke="#829abc"/><path d="M95 133h50q-1 4-6 4h-38q-5 0-6-4" fill="#93a8cb"/>
+       </svg>
+       <span class="device-logo"><img src="@@logo" alt=""></span>
+       <span class="held-key" aria-hidden="true"><svg><use href="#vKey"/></svg></span>
+      </div>
+      <div class="v-data">
+       <div class="place">[[你的电脑|Your computer]]</div>
+       <div class="sample"><svg aria-hidden="true"><use href="#vBouquet"/></svg><b>[[给妈妈买花|Buy Mom flowers]]</b></div>
+       <div class="v-status"><svg aria-hidden="true"><use href="#vKey"/></svg>[[有钥匙 · 能读懂|Has a key · Readable]]</div>
+      </div>
+     </div>
+     <div class="station relay">
+      <div class="v-picture">
+       <svg viewBox="0 0 240 155" aria-hidden="true">
+        <path d="M68 95a25 25 0 0 1-4-50 38 38 0 0 1 70-12 26 26 0 0 1 44 18 22 22 0 0 1-7 44Z" fill="#fff" stroke="#c4d4ec" stroke-width="2"/>
+        <use href="#vBay" x="60" y="44" width="120" height="34"/><use href="#vBay" x="60" y="76" width="120" height="34"/><use href="#vBay" x="60" y="108" width="120" height="34"/>
+       </svg>
+      </div>
+      <div class="v-data">
+       <div class="place">[[你的服务器|Your server]]</div>
+       <div class="sample encrypted"><svg aria-hidden="true"><use href="#vLock"/></svg><b>7bQ3…xF9k</b></div>
+       <div class="v-status"><svg aria-hidden="true"><use href="#vLock"/></svg>[[没有钥匙 · 只有密文|No key · Encrypted]]</div>
+      </div>
+     </div>
+     <div class="station handset">
+      <div class="v-picture">
+       <svg viewBox="0 0 240 155" aria-hidden="true">
+        <rect x="84" y="2" width="72" height="143" rx="14" fill="#162d50" stroke="#92aaca" stroke-width="2"/>
+        <clipPath id="vPhoneClip"><rect x="88" y="6" width="64" height="135" rx="11"/></clipPath>
+        <g clip-path="url(#vPhoneClip)"><use href="#vView" x="88" y="6" width="64" height="135"/></g>
+        <rect x="109" y="135" width="22" height="2" rx="1" fill="#fff"/><circle cx="120" cy="11" r="2.1" fill="#152134"/>
+       </svg>
+       <span class="device-logo"><img src="@@logo" alt=""></span>
+       <span class="held-key" aria-hidden="true"><svg><use href="#vKey"/></svg></span>
+      </div>
+      <div class="v-data">
+       <div class="place">[[配对的手机|Paired phone]]</div>
+       <div class="sample"><svg aria-hidden="true"><use href="#vBouquet"/></svg><b>[[给妈妈买花|Buy Mom flowers]]</b></div>
+       <div class="v-status"><svg aria-hidden="true"><use href="#vKey"/></svg>[[有钥匙 · 能读懂|Has a key · Readable]]</div>
+      </div>
+     </div>
+    </div>
+    <figcaption class="sync-caption">
+     <div class="cue"><span id="sync-index"></span><strong id="sync-action"></strong></div>
+     <p id="sync-narration" aria-live="polite" aria-atomic="true"></p>
+    </figcaption>
+    <div class="sync-controls">
+     <button class="run-story" aria-label="暂停"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5V19M16 5V19" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/><path class="play" d="M6 4.7Q6 3 8 4L20 11Q21 12 20 13L8 20Q6 21 6 19.3Z" fill="currentColor"/></svg></button>
+     <div class="steps">
+      <button data-chapter="0"><i></i>[[写下任务|Write]]</button>
+      <button data-chapter="1"><i></i>[[本机加密|Lock]]</button>
+      <button data-chapter="2"><i></i>[[密文中转|Relay]]</button>
+      <button data-chapter="3"><i></i>[[手机解密|Unlock]]</button>
+     </div>
+     <button class="replay" aria-label="重播"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5v6H10M4 11a8.5 8.5 0 1 1 .8 5.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+   </div>
+   <div id="compare" hidden>
+     <h3>[[同一条任务，服务器能读到什么？|What could the server read?]]</h3>
+     <div class="contrast">
+      <div><strong>[[如果只在传输途中加密|With transport encryption alone]]</strong>
+      <div class="preview-data"><svg aria-hidden="true"><use href="#vBouquet"/></svg>[[给妈妈买花|Buy Mom flowers]]</div>
+      <p>[[传输过程受保护，服务器收到后能读到任务原文。|The transfer is protected. The server can read the task when it arrives.]]</p></div>
+      <div><strong>[[Pika 端到端加密|Pika end-to-end encryption]]</strong>
+      <div class="preview-data encrypted"><svg aria-hidden="true"><use href="#vLock"/></svg>7bQ3…xF9k</div>
+      <p>[[服务器只收到锁好的内容，没有解密钥匙，读不到任务原文。|The server receives encrypted data. Without the key, it cannot read the task.]]</p></div>
+     </div>
+     <p>[[这是原理对比。Pika 同步始终使用端到端加密，图中密文仅为示意。|This is a comparison, not a setting. Pika sync always uses end-to-end encryption. The encrypted text is illustrative.]]</p>
+   </div>
+  </figure>
+  <p class="v-foot">[[可离线使用。启用同步后，任务、备注、头像和背景在设备上加密，附件按需加密同步。服务器仍能看到连接时间和数据大小。|Works offline. When you enable sync, your devices encrypt tasks, notes, avatars and backgrounds. Attachments sync encrypted on demand. The server can still see connection times and data sizes.]]</p>
+ </div>
+</section>
