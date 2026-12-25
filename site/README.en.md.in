@@ -1,64 +1,100 @@
 <div align="center">
-<img src="site/assets/logo.png" width="76" alt="">
-<h1>Pika To-Do</h1>
 
-**Your tasks, on your terms.**
+[简体中文](README.md)　·　**English**
 
-[简体中文](README.md)　·　[English](README.en.md)
+<p align="center"><img src="site/readme/hero-en.png" width="100%" alt="Pika To-Do · Offline tasks, self-hosted encrypted sync and AI tools"></p>
 
-Windows {{windows}}　 /　 Android {{android}}　 /　 {{tag}}
+Plan on Windows, check things off on Android. Works offline without a Pika account.
 
-[Download for Windows](https://github.com/pikaaa345/Pika-To-Do/releases/download/{{tag}}/Pika-Windows-{{windows}}-x64.zip)　·　[Download for Android](https://github.com/pikaaa345/Pika-To-Do/releases/download/{{tag}}/Pika-Android-{{android}}-release.apk)　·　[Source](https://github.com/pikaaa345/Pika-To-Do/releases/download/{{tag}}/Pika-Source-Win{{windows}}-Android{{android}}.zip)　·　[Checksums](https://github.com/pikaaa345/Pika-To-Do/releases/download/{{tag}}/SHA256SUMS.txt)
+[<img src="site/readme/windows-en.png" width="245" alt="Download for Windows x64, ZIP">](https://github.com/pikaaa345/Pika-To-Do/releases/download/{{tag}}/Pika-Windows-{{windows}}-x64.zip) &nbsp; [<img src="site/readme/android-en.png" width="245" alt="Download APK for Android 9+">](https://github.com/pikaaa345/Pika-To-Do/releases/download/{{tag}}/Pika-Android-{{android}}-release.apk)
 
-Release candidate. Try it with sample tasks first.
+Windows&nbsp;{{windows}}　·　Android&nbsp;{{android}}
 
-<img src="site/assets/cover-en.jpg" width="100%" alt="Pika To-Do · Windows & Android">
+[**{{tag}} pre-release**](https://github.com/pikaaa345/Pika-To-Do/releases/tag/{{tag}})　·　[Source ZIP](https://github.com/pikaaa345/Pika-To-Do/releases/download/{{tag}}/Pika-Source-Win{{windows}}-Android{{android}}.zip)　·　[SHA-256](https://github.com/pikaaa345/Pika-To-Do/releases/download/{{tag}}/SHA256SUMS.txt)
+
 </div>
 
-Plan the day on Windows and check off a task on your phone. Keep working offline and sync when you reconnect. No Pika account required.
+## <img src="site/readme/sync.svg" width="30" height="30" alt="" valign="middle"> Self-hosted, encrypted sync
 
-| Self-hosted, end-to-end encrypted sync | Native AI integration |
+Connect your own Linux server in Windows sync settings, then scan the pairing code on Android. Your devices can sync at different times.
+
+![How a task is encrypted on Windows, stored as ciphertext and decrypted on Android](site/assets/sync-en.webp)
+
+Write “Buy Mom flowers” on your computer. Windows encrypts the task before it leaves the device. Your phone decrypts it locally. The server can still observe connection times and data sizes.
+
+**[Set up the sync server →](components/pika-sync/README.md)**　·　[Static diagram](site/assets/sync-en.png)　·　[Security and privacy](SECURITY.md)
+
+<details>
+<summary>What if I edit the same task offline on both devices?</summary>
+
+With auto-sync enabled, edits are batched after a short pause. Active devices check for changes and back off when idle. Tap the status below your name to sync manually. Android schedules background work.
+
+Edits to different fields can merge. If you edit the same field twice, reorder steps differently or delete a task that was also edited, compare both versions with the last synced state. Keep a text copy of another title or note without duplicating reminders, steps or attachments.
+
+</details>
+
+## <img src="site/readme/ai.svg" width="30" height="30" alt="" valign="middle"> Your tasks, with AI
+
+**MCP and CLI are built into the Windows app.** Connect an assistant that supports local stdio to find tasks, read steps and review your day. You can start without a separate skill or a sync server.
+
+![Example of a read-only task_today query using fictional tasks](site/readme/assistant-en.png)
+
+**[Configure MCP →](AGENT.en.md)**　·　[Windows and CLI](components/task-desktop/README.md)
+
+<details>
+<summary>How can I try a read-only request?</summary>
+
+Open the Windows app and check the current account. In your MCP client, set the command to the full path of <code>PikaCLI.exe</code> and pass <code>mcp</code> as its only argument. Try asking “List today’s unfinished tasks without changing anything.”
+
+Seven tools are available in read-only mode. Writing requires a separate opt-in. The Agent card groups delegated tasks and does not run them automatically. Sync phone tasks to Windows before querying them through MCP.
+
+</details>
+
+**Privacy**　End-to-end encryption protects synced content between devices. Your AI provider may receive the plaintext you authorize your assistant to read.
+
+## <img src="site/readme/tasks.svg" width="30" height="30" alt="" valign="middle"> Planning and notes
+
+Start with a title. Open the details when you want to add steps, deadlines, reminders or attachments.
+
+<div align="center">
+<img src="site/assets/en-desk-notes.jpg" width="70%" alt="Markdown notes and equations on Windows"> <img src="site/assets/en-mobile-detail.jpg" width="25%" alt="Task steps and reminders on Android">
+</div>
+
+| When you want to… | Try this |
 | --- | --- |
-| Devices encrypt task content before sending it to your server. Pair Android by scanning a code on Windows. | Ask “Which important tasks are still open today?” The Windows MCP server starts read-only. No extra skill required. |
-| [Set up sync](components/pika-sync/README.md) | [Connect over MCP](AGENT.en.md) |
+| Plan your day | Star priorities, drag tasks and steps into order and check your daily progress. |
+| Remember what comes next | Set a reminder for 20 or 30 minutes from now. Repeat daily, on weekdays, weekly, monthly or yearly. Completing one occurrence creates the next. |
+| Keep reference material close | Read Markdown, equations and attachments directly in a task. |
+| Switch contexts | Follow the system language in English or Chinese while preserving your own text. Adjust or mute completion sounds. |
 
-## Everyday planning
+<details>
+<summary>Explore the lake, dusk and pine themes</summary>
 
-Type a title and press Enter to capture a task. Open it to set a due date, get a reminder in 20 or 30 minutes, or choose a repeat schedule. A reminder does not mark a task complete. Completing a recurring task creates the next occurrence. Adjust or mute completion sounds in settings.
+<img src="site/assets/en-mobile-lake.jpg" width="31%" alt="Lake theme"> <img src="site/assets/en-mobile-evening.jpg" width="31%" alt="Evening theme"> <img src="site/assets/en-mobile-pine.jpg" width="31%" alt="Pine theme">
 
+Screens use fictional tasks. Download the source and open <code>site/index.html</code> in your browser to explore the offline demo.
 
-## Can the server read my tasks?
+</details>
 
-Your computer encrypts the task before sending it. Your server stores the encrypted copy without the key. Your paired phone unlocks it and shows “Buy Mom flowers”. Connection times and data sizes remain visible to the server.
+## <img src="site/readme/guide.svg" width="30" height="30" alt="" valign="middle"> Setup and docs
 
-![How end-to-end sync works](site/assets/sync-en.webp)
+**Windows x64**　Verify the checksums and certificate fingerprint on the release page. Extract the full ZIP and start <code>Pika To-Do.exe</code> in the Pika-To-Do folder. The local self-signed certificate may trigger an unknown publisher warning. Keep security protections on and do not add a trusted root.
 
-[Still image](site/assets/sync-en.png) · After downloading the source, open [site/index.html](site/index.html) in your browser for the offline animation.
+**Android 9+**　Use the release-signed APK. If a test build with a different signer is already installed, preserve a recoverable backup before arranging a migration. Removing the current installation can erase local data.
 
-**Privacy**　Sync encryption covers data exchanged between devices. An AI provider may receive plaintext that you allow its client to read.
+<details>
+<summary>Already paired or unable to use a camera?</summary>
 
-Windows and Android follow your system language. Chinese and English are built in. Task titles, notes and custom list names are never translated. Screens use sample tasks.
+Recover an existing account with a recovery file or a paired device. Make sure clients can reach your server port. Add a device in Windows, scan the code on Android and compare both confirmation codes. Update the server before syncing encrypted appearance settings.
 
-## After working offline
+Android can use a trusted camera or a local image up to 8 MB. jsQR decodes pairing codes on your device. Delete saved pairing images after use. The app attempts to remove temporary photos. This build does not bundle Google Play services or ML Kit.
 
-With auto-sync enabled, edits are batched after a short pause. Active devices check for remote updates and back off when idle. Tap the status under your name to sync now. Background checks depend on the operating system.
+</details>
 
-Independent changes merge. If two devices edit the same field, compare both versions and the last synced value. Choose each change separately or keep a text copy for titles and notes. Copies do not duplicate reminders, files or steps.
+[Android guide](components/pika-android/{{android}}/README.md) · [Build and test](BUILD.md) · [Maintain the release page](RELEASING.md) · [Security](SECURITY.md)
 
-## From the day's plan to the details
+### License and third-party materials
 
-Drag tasks or use the handles next to individual steps to reorder them, schedule reminders, split work into subtasks and read Markdown, equations and attachments inside the app.
+This is **source-available** software with No Claude restrictions, outside the OSI open source definition. The client uses PerryLink GPLNC-1.0 and the sync service uses AGPLNC-1.0, both fixed to the 2026-12-21 revision. Review each component’s LICENSE, NOTICE and third-party terms before copying, modifying, using AI tools or redistributing. The Windows ZIP includes FFmpeg library source, patches and LGPL terms.
 
-![Task notes](site/assets/en-desk-notes.jpg)
-
-## Get started
-
-- Windows x64 users should verify the checksums and certificate fingerprint and unpack the entire ZIP before running Pika To-Do.exe. Windows releases use a locally self-signed certificate. Keep system protections on and do not add a trusted root.
-- Android 9+ users should verify the APK signer. If an existing build uses another signer, preserve your data and arrange a migration before removing anything.
-- Under Windows sync settings, connect your Linux server. Recover an existing account before creating another. Add a device, scan the code and compare both confirmation codes. Keep pairing images and recovery files private.
-
-[Windows and CLI](components/task-desktop/README.md) · [Android](components/pika-android/{{android}}/README.md) · [Build](BUILD.md) · [Release page](RELEASING.md) · [Security](SECURITY.md)
-
-## Licensing
-
-This is source-available software with No Claude restrictions, outside the OSI open source definition. Client code uses GPLNC-1.0 and server code uses AGPLNC-1.0. Read the [license](LICENSE.md) and [third-party notices](THIRD-PARTY.md). The Windows ZIP includes the FFmpeg library source, patches and LGPL terms.
+[Project license](LICENSE.md) · [License scope](components/PIKA-LICENSING.md) · [Versions and sources](THIRD-PARTY.md) · [Third-party materials](components/PIKA-THIRD-PARTY.md)
